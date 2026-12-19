@@ -136,12 +136,12 @@ class MusicInfoApp(QtWidgets.QWidget):
         main_layout.addWidget(lyrics_card)
 
         links_layout = QtWidgets.QHBoxLayout()
-        github_label = QtWidgets.QLabel("<a href='https://github.com/Hellohistory/OpenPrepTools'>GitHub地址</a>", self)
+        github_label = QtWidgets.QLabel("<a href='https://github.com/Opivern/NeteaseMusicDownloader'>GitHub地址</a>", self)
         github_label.setStyleSheet("color: #1DB954; margin-top: 20px;")
         github_label.setOpenExternalLinks(True)
         links_layout.addWidget(github_label)
 
-        gitee_label = QtWidgets.QLabel("<a href='https://gitee.com/Hellohistory/OpenPrepTools'>Gitee地址</a>", self)
+        gitee_label = QtWidgets.QLabel("<a href='https://github.com/Opivern/Index'>项目索引</a>", self)
         gitee_label.setStyleSheet("color: #1DB954; margin-top: 20px; margin-left: 20px;")
         gitee_label.setOpenExternalLinks(True)
         links_layout.addWidget(gitee_label)

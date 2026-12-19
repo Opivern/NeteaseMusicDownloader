@@ -1,59 +1,64 @@
-#### 本工具是一个基于 PyQt5 的桌面应用程序，专门用于下载网易云音乐的单曲。你只需输入网易云音乐的歌曲 ID，选择所需音质，并提供 MUSIC_U cookie，即可轻松下载心仪的歌曲。  
-  
-#### 本工具参考并改编自 [Suxiaoqinx 的项目](https://github.com/Suxiaoqinx/Netease_url/tree/main)，在此表示诚挚感谢。  
-## 界面展示  
+# NeteaseMusicDownloader · 网易云音乐单曲下载器
 
-![软件运行界面](image/网易云单曲下载工具成功运行界面.png)  
-  
-## 使用说明  
+基于 PyQt5 的桌面应用，输入网易云音乐歌曲 ID 并提供 `MUSIC_U` Cookie，即可按所选音质下载单曲到本地 `download` 文件夹。原 OpenPrepTools 0008 号工具，现独立维护。
 
-1. **获取 MUSIC_U Cookie**：请先登录网页版的网易云音乐，从浏览器中获取你的 MUSIC_U Cookie。  
-2. ![获取网易云cookie](image/获取网易云cookie.jpg)
-3. **输入信息**：在软件中输入获取到的 MUSIC_U Cookie，选择你想要的音质级别（一定要先选择音质）。  
-4. **下载歌曲**：输入网易云音乐的歌曲 ID，点击下载按钮，歌曲将会保存到 `download` 文件夹中。  
-  
-## 注意事项  
+> 本项目参考并改编自 [Suxiaoqinx/Netease_url](https://github.com/Suxiaoqinx/Netease_url/tree/main)，感谢原作者的分享。项目仅供学习与交流，请勿用于商业用途，并遵守目标平台的服务条款。
 
-- 确保提供有效的 MUSIC_U Cookie，否则可能无法成功下载特定音质的歌曲。  
-- 下载的歌曲将自动保存到 `download` 文件夹中。  
-- 本项目仅供学习与交流，请勿将其用于任何商业用途。  
-  
-## 源代码与二次开发  
+## 功能特点
 
-如你有兴趣对本工具进行二次开发，请先阅读 LICENSE 文件，遵守相关协议。本项目的核心逻辑位于 `netease_music_core.py` 文件中，已进行封装，二次开发时请重点关注此部分。 
+- 输入歌曲 ID，选择音质（需先选择音质），下载单曲。
+- 显示歌曲封面、歌名、歌手与歌词信息。
+- 使用 `MUSIC_U` Cookie 访问需要登录的曲目/音质。
+- 仅支持单曲下载，不提供批量或歌单下载。
+- 发布工作流使用 Python 3.8 打包，兼容 Windows 7 及以上系统。
 
-## 自行编译教程
+## 环境要求
 
-1. 安装所需要的依赖包，使用 pip 进行安装。
+- Python 3.8 及以上
+- 依赖见 `requirements.txt`（PyQt5、requests、cryptography）
 
-```angular2html
-pip install requests PyQt5 hashlib cryptography nuitka
+## 运行
+
+```bash
+pip install -r requirements.txt
+python unetease_music_ui.py
 ```
-2. 编译项目
 
-本项目采用`nuitka`进行打包，打包指令如下：
+## 使用说明
 
-```angular2html
-nuitka --standalone --mingw64 --output-dir=dist --enable-plugin=pyqt5 --windows-console-mode=disable --windows-icon-from-ico=163.ico unetease_music_ui.py
+1. 登录网易云音乐网页版，从浏览器开发者工具中复制 `MUSIC_U` Cookie。
+2. 启动程序后填入 Cookie，选择音质。
+3. 输入歌曲 ID，点击下载，文件保存在 `download` 文件夹。
+
+## 项目结构
+
+| 路径 | 说明 |
+|---|---|
+| `unetease_music_ui.py` | PyQt5 图形界面入口 |
+| `netease_music_core.py` | 网易云音乐接口与加密核心 |
+| `163_music_download_docker/` | Docker 部署版本（独立 FastAPI 服务） |
+| `.github/workflows/build.yml` | Windows 可执行文件构建与发布 |
+
+## 自行编译
+
+```bash
+pip install requests PyQt5 cryptography pyinstaller
+pyinstaller --name NeteaseMusicDownloader --onefile --windowed --icon=163.ico unetease_music_ui.py
 ```
-  
-## docker 教程
 
-```markdown
+## Docker
+
+```bash
 docker pull ghcr.io/hellohistory/163_music_download:v1.0.2
 ```
 
-## 致谢  
+（旧版镜像保留在原作者镜像仓库；本组织暂未发布新镜像地址。）
 
-特别感谢 [Suxiaoqinx](https://github.com/Suxiaoqinx/Netease_url/tree/main) 提供的项目支持，为本工具的开发奠定了基础。  
-  
-## 项目链接  
+## 许可证
 
-- [GitHub 地址](https://github.com/Hellohistory/OpenPrepTools)  
-- [Gitee 地址](https://gitee.com/Hellohistory/OpenPrepTools)  
-  
-## 最后说明  
+[GPL-3.0](LICENSE)
 
-本工具目前只支持单曲下载功能，不会提供批量下载的支持。如你有更高的需求，可以自行修改代码进行扩展。
+## 相关链接
 
-
+- 本仓库：<https://github.com/Opivern/NeteaseMusicDownloader>
+- [Opivern 项目索引](https://github.com/Opivern/Index)
